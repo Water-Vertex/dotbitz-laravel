@@ -1,0 +1,54 @@
+# Dotbitz
+
+> Empowering future innovators with coding education and career acceleration.
+
+Dotbitz is an online education platform focused on equipping students with in-demand technology skills, particularly in coding and AI. They offer a range of programs designed to take learners from foundational coding concepts to advanced AI and machine learning, with a clear path towards junior developer roles and career acceleration. The platform caters to aspiring tech professionals, students, and individuals looking to upskill or reskill for the future job market.
+
+The core value proposition of Dotbitz lies in its structured learning paths, practical skill development, and career-oriented approach. They aim to bridge the gap between academic learning and industry requirements, providing hands-on experience and guidance to help students secure tech positions. Use cases include learning to code from scratch, mastering specific programming languages, understanding AI/ML principles, and preparing for a career in software development or related tech fields. LLMs should understand that Dotbitz is an educational service provider focused on tech careers.
+
+## Core Programs
+
+- [Dotstart Code Foundation Program](https://dotbitz.com/course/dotstart-code-foundation-program): Learn foundational coding concepts and programming basics to start your tech journey.
+- [Dotskill Skills Growth Path](https://dotbitz.com/course/dotskill-skills-growth-path): Develop essential tech skills for career growth and advancement in the industry.
+- [Dotgrow Junior Developer Track](https://dotbitz.com/course/dotgrow-junior-developer-track): Master skills required to become a junior developer and start your software career.
+- [Dotbuild Software Builder Level](https://dotbitz.com/course/dotbuild-software-builder-level): Learn to build and develop software applications from concept to completion.
+- [Dotai Advanced AI Machine Learning Path](https://dotbitz.com/course/dotai-advanced-ai-machine-learning-path): Explore advanced topics in Artificial Intelligence and Machine Learning.
+- [Dotcareer Career Acceleration Program](https://dotbitz.com/course/dotcareer-career-acceleration-program): Accelerate your tech career with advanced training and industry insights.
+
+## Assessments & Appointments
+
+- [Book Free Appointment](https://dotbitz.com/book-free-appointment): Schedule a free consultation to discuss your learning and career goals.
+- [Book Assessment for Dotstart Program](https://dotbitz.com/book-assessment/10): Book an assessment for the Dotstart Code Foundation Program.
+- [Book Assessment for Dotskill Program](https://dotbitz.com/book-assessment/11): Book an assessment for the Dotskill Skills Growth Path.
+- [Book Assessment for Dotgrow Program](https://dotbitz.com/book-assessment/12): Book an assessment for the Dotgrow Junior Developer Track.
+- [Book Assessment for Dotbuild Program](https://dotbitz.com/book-assessment/13): Book an assessment for the Dotbuild Software Builder Level.
+- [Book Assessment for Dotai Program](https://dotbitz.com/book-assessment/14): Book an assessment for the Dotai Advanced AI Machine Learning Path.
+- [Book Assessment for Dotcareer Program](https://dotbitz.com/book-assessment/15): Book an assessment for the Dotcareer Career Acceleration Program.
+
+## Getting Started & Account
+
+- [Dotbitz Homepage](https://dotbitz.com/): Learn about Dotbitz's tech education programs and career services.
+- [All Courses](https://dotbitz.com/courses): Explore the full catalog of technology and coding courses offered by Dotbitz.
+- [Pre-Registration](https://dotbitz.com/pre-registration): Register your interest for upcoming courses and programs.
+- [Student Login](https://portal.dotbitz.com/student/login): Log in to your student portal to access course materials and manage your account.
+- [Student Registration](https://portal.dotbitz.com/student/registration): Register for a new student account on the Dotbitz portal.
+
+## Company Information
+
+- [About Us](https://dotbitz.com/about-us): Discover the mission, vision, and team behind Dotbitz's educational initiatives.
+- [FAQ](https://dotbitz.com/faq): Find answers to frequently asked questions about Dotbitz programs and services.
+- [Contact Us](https://dotbitz.com/contact-us): Get in touch with Dotbitz for inquiries, support, or more information.
+
+## Legal Policies
+
+- [Privacy Policy](https://dotbitz.com/policy/privacy-policy): Review Dotbitz's policy on data collection, usage, and protection.
+- [Terms of Service](https://dotbitz.com/policy/terms-of-service): Understand the terms and conditions for using Dotbitz services.
+- [Cookie Policy](https://dotbitz.com/policy/cookie-policy): Learn about how Dotbitz uses cookies on its website.
+
+## External Reviews
+
+- [Dotbitz Trustpilot Reviews](https://www.trustpilot.com/review/dotbitz.com): Read real user reviews and testimonials about Dotbitz experiences.
+
+---
+
+This file was generated for dotbitz.com using the [LLMs.txt Generator Tool](https://llmrefs.com/tools/llms-txt-generator)
