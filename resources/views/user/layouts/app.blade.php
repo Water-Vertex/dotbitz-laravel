@@ -3,14 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dotbitz.</title>
-    <link rel="icon" href="{{asset('assets/images/logo/dotbitz-favicon.png')}}"/>
+    @php
+    $settings = \App\Models\Setting::find(1);
+    @endphp
+    
+    <link rel="icon" href="@if($settings){{asset('assets/settings/logo/')}}/{{$settings->favicon}}@endif"/>
+    @yield('meta_section')
+   
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <!--<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">-->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     @include('user.includes.styles')
     @yield('styles')
+  @if($settings)
+    {!! $settings->head_tags !!}
+    @endif
+    <style>
+        .enrollbtn{
+            background: #063989 !important;
+            
+        }
+        .enrollbtn:hover{
+            background: #FF6500 !important;
+            
+        }
+    </style>
 </head>
 <body class="bg-gray-50">
     <!-- Mobile Menu Overlay -->
@@ -265,19 +283,9 @@
     @include('user.includes.footer')
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/699c15a2faf0a71c36d944cb/1ji4r9101';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
+    @if($settings)
+    {!!$settings->body_tags!!}
+    @endif
     @include('user.includes.scripts')
     @yield('scripts')
      <!-- Modal Script -->

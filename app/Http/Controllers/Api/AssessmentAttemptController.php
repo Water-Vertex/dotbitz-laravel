@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
+use App\Models\CourseExemption;
 
 class AssessmentAttemptController extends Controller
 {
@@ -25,35 +26,47 @@ class AssessmentAttemptController extends Controller
     public function index()
     {
         $attempts = AssessmentAttempt::with([
-            'student:id,first_name,last_name',
-            'guest:email,full_name',
-            'assignAssessment.assessment.course'
-        ])->get();
+        'student:id,first_name,last_name',
+        'guest:email,full_name',
+        'assignAssessment.assessment.course'
+    ])->get();
+         $data = $attempts->map(function ($attempt) {
+        $assign = $attempt->assignAssessment;
+        $assessment = $assign ? $assign->assessment : null;
+        $course = $assessment ? $assessment->course : null;
 
-        $data = $attempts->map(function ($attempt) {
-            $assign = $attempt->assignAssessment;
-            $assessment = $assign ? $assign->assessment : null;
-            $course = $assessment ? $assessment->course : null;
+           $studentId = null;
+        if ($attempt->student) {
+            $name = trim($attempt->student->first_name . ' ' . $attempt->student->last_name);
+            $studentId = $attempt->student->id;
+        } elseif ($attempt->guest) {
+            $name = $attempt->guest->full_name;
+        } else {
+            $name = $attempt->guest_id ?? 'Guest User';
+        }
 
-            if ($attempt->student) {
-                $name = trim($attempt->student->first_name . ' ' . $attempt->student->last_name);
-            } elseif ($attempt->guest) {
-                $name = $attempt->guest->full_name;
-            } else {
-                $name = $attempt->guest_id ?? 'Guest User';
-            }
+             // Check if already exempted
+        $isExempted = false;
+        if ($studentId && $course) {
+            $isExempted = CourseExemption::where('student_id', $studentId)
+                                         ->where('course_id', $course->id)
+                                         ->exists();
+        }
 
-            return [
-                'id'               => $attempt->id,
-                'student_name'     => $name,
-                'course_name'      => $course->course_name ?? 'N/A',
-                'assessment_title' => $assessment->assessment_title ?? 'N/A',
-                'assign_status'    => $assign->status ?? 'pending',
-            ];
-        });
+        return [
+            'id'               => $attempt->id,
+            'student_name'     => $name,
+            'student_id'       => $studentId,
+            'course_id'        => $course ? $course->id : null,
+            'course_name'      => $course ? $course->course_name : 'N/A',
+            'assessment_title' => $assessment ? $assessment->assessment_title : 'N/A',
+            'assign_status'    => $assign ? $assign->status : 'pending',
+            'is_exempted'      => $isExempted,   
+        ];
+    });
 
-        return response()->json($data);
-    }
+    return response()->json($data);
+}
 
     /** Show detailed information for a specific attempt */
     public function show($id)
@@ -101,6 +114,37 @@ class AssessmentAttemptController extends Controller
             ])->values()
         ]);
     }
+    
+    public function storeExemption(Request $request)
+{
+    $request->validate([
+        'student_id' => 'required|exists:students,id',
+        'course_id'  => 'required|exists:courses,id',
+    ]);
+
+    $exemption = CourseExemption::updateOrCreate(
+        [
+            'student_id' => $request->student_id,
+            'course_id'  => $request->course_id,
+        ],
+        ['is_exempted' => true]
+    );
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Exemption added successfully.',
+        'data'    => $exemption
+    ]);
+}
+
+public function checkExemption($studentId, $courseId)
+{
+    $exempted = CourseExemption::where('student_id', $studentId)
+                               ->where('course_id', $courseId)
+                               ->where('is_exempted', true)
+                               ->exists();
+    return response()->json(['exempted' => $exempted]);
+}
 
     /** Grade an attempt and send result email */
 //     public function grade(Request $request, $id)

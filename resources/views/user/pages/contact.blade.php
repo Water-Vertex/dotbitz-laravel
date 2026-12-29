@@ -1,5 +1,16 @@
 @extends('user.layouts.app')
+@section('meta_section')
+@php
+$metas = \App\Models\SeoSetting::find(1);
 
+@endphp
+<title>@if($metas){{$metas->contact_title}}@endif</title>
+ <meta name="title" content="@if($metas){{$metas->contact_meta_title}}@endif"/>
+  <meta name="description" content="@if($metas){{$metas->contact_meta_description}}@endif"/>
+ <meta name="keywords" content="@if($metas){{$metas->contact_meta_keywords}}@endif"/>
+ <meta name="tags" content="@if($metas){{$metas->contact_meta_tags}}@endif"/>
+ @if($metas){!!$metas->contact_page_schema!!}@endif
+@endsection
 @section('content')
 <div class="site-breadcrumb" style="background: url({{asset('assets/images/course-banner.png')}})">
     <div class="container">

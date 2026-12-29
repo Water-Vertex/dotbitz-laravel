@@ -7,6 +7,7 @@ use App\Models\AssessmentQuery;
 use App\Models\Guardian;
 use App\Models\Instructor;
 use App\Models\Student;
+use App\Models\PreRegistration;
 use Illuminate\Http\Request;
 
 class AdminDashboardController extends Controller
@@ -28,5 +29,11 @@ class AdminDashboardController extends Controller
                 'total_assessments_queries' => $totalAssessmentsQueries,
             ],
         ]);
+    }
+    
+    public function Preregistrations()
+    {
+        $pre_registrations = PreRegistration::orderBy('created_at', 'desc')->get();
+        return response()->json(['success' => true, 'data' => $pre_registrations]);
     }
 }

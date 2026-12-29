@@ -34,7 +34,7 @@ class Instructor extends Authenticatable
 
     public function details()
     {
-        return $this->hasMany(InstructorDetail::class);
+        return $this->hasMany(InstructorDetail::class,'instructor_id');
     }
     // public function courses()
     // {

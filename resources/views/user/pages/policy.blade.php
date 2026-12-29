@@ -1,5 +1,12 @@
 @extends('user.layouts.app')
+@section('meta_section')
 
+<title>{{$policy->title}}</title>
+ <meta name="title" content="@if($policy){{$policy->meta_title}}@endif"/>
+  <meta name="description" content="@if($policy){{$policy->meta_description}}@endif"/>
+ <meta name="keywords" content="@if($policy){{$policy->meta_keywords}}@endif"/>
+ <meta name="tags" content="@if($policy){{$policy->meta_tags}}@endif"/>
+@endsection
 @section('content')
 <style>
 .policy-card {

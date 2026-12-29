@@ -1,9 +1,12 @@
+ @php
+    $settings = \App\Models\Setting::find(1);
+    @endphp
 <header class="header">
   <div class="header-top">
   <div class="container">
     <div class="header-top-wrap text-center">
       <p>
-        <b>🎉 Special Offer: Get an exclusive discount for the first 10 students! Hurry up and enroll now!</b>
+        <b>🎉 Get an $150 Early Bird Discount plus an additional up to $100 Academic Excellence Award for students achieving High Honor, Honor, or Merit Roll.</b>
       </p>
     </div>
   </div>
@@ -13,7 +16,7 @@
         <nav class="navbar navbar-expand-lg">
           <div class="container position-relative">
             <a class="navbar-brand" href="/">
-              <img src="{{asset('assets/images/logo/dotbitz-logo.png')}}" alt="logo" />
+              <img src="@if($settings){{asset('assets/settings/logo/')}}/{{$settings->main_logo}}@endif" alt="logo" />
             </a>
             <div class="mobile-menu-right">
               <div class="mobile-menu-btn">
@@ -49,6 +52,7 @@
                   <li class="nav-item"><a class="nav-link" href="{{route('user.courses')}}">Courses</a></li>
                   <li class="nav-item"><a class="nav-link" href="{{route('user.about')}}">About</a></li>
                   <li class="nav-item"><a class="nav-link" href="{{route('user.faq')}}">FAQs</a></li>
+                  <li class="nav-item"><a class="nav-link" href="{{route('user.blogs')}}">Blogs</a></li>
                   <li class="nav-item"><a class="nav-link" href="{{route('user.contact')}}">Contact</a></li>
                 </ul>
                 <!-- nav-right -->

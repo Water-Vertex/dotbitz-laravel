@@ -30,6 +30,7 @@ class CouponController extends Controller
         $validated = $request->validate([
             'code' => 'required|string|min:2|max:50|unique:coupons,code',
             'discount_type' => 'required|in:fixed,percentage',
+            'discount_amount' => 'required',
             'usage_limit' => 'nullable|integer|min:1',
             'used_count'  => 'nullable|integer|min:0',
             'description' => 'required|string|min:2|max:500',
@@ -89,6 +90,7 @@ class CouponController extends Controller
                 Rule::unique('coupons', 'code')->ignore($id),
             ],
             'discount_type' => 'required|in:fixed,percentage',
+            'discount_amount' => 'required',
             'usage_limit' => 'nullable|integer|min:1',
             'used_count'  => 'nullable|integer|min:0',
             'description' => 'required|string|min:2|max:500',

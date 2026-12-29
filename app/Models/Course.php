@@ -18,6 +18,7 @@ class Course extends Model
         'course_description',
         'course_duration',
         'course_fee',
+        'discounted_fee',
         'course_level',
         'age_limit',
         'start_date',
@@ -27,8 +28,16 @@ class Course extends Model
         'instructor_id',
         'thumbnail_image',
         'benefits',
-
         'short_description',
+        'classes_per_week',  
+        'total_classes',     
+        'course_hours', 
+        'meta_title',
+        'meta_description',
+        'meta_keyword',
+        'meta_tags',
+        'focus_keyword',
+        'page_schema',
         ];
 
 
@@ -55,7 +64,7 @@ class Course extends Model
      */
     public function instructor()
     {
-        return $this->belongsTo(Instructor::class);
+        return $this->belongsTo(CourseInstructor::class);
     }
 
         /**
@@ -91,4 +100,9 @@ public function curriculums()
     {
         return $this->hasMany(CourseCurriculum::class)->orderBy('sorting_order');
     }
+
+    public function students()
+{
+    return $this->hasMany(CoursesByStudent::class, 'course_id');
+}
 }

@@ -15,21 +15,21 @@ class StudentEnrollmentMail extends Mailable
     use Queueable, SerializesModels;
 
     public $student;
+    public $otp;   // ✅ NEW — one-time password
 
     /**
-     * Create a new message instance.
+     * @param Student $student
+     * @param string|null $otp  Plain-text one-time password (sent to user's email)
      */
-    public function __construct(Student $student)
+    public function __construct(Student $student, ?string $otp = null)
     {
-        //
         $this->student = $student;
+        $this->otp     = $otp;
     }
-    /**
-     * Get the message content definition.
-     */
+
     public function build()
     {
-        return $this->subject('You have successfully registered your account')
+        return $this->subject('Welcome to DotBitz — Your Login Details')
                     ->view('emails.student-enrollment');
     }
 }

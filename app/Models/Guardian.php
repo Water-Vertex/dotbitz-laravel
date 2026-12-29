@@ -34,4 +34,6 @@ class Guardian extends Authenticatable
         return $this->belongsToMany(Student::class,  'guardian_id', 'student_id');
     }
 
+    
+
 }

@@ -25,7 +25,7 @@ class CourseController extends Controller
      */
 public function index(Request $request)
 {
-    $query = Course::with('instructor');
+    $query = Course::with('instructors.details');
 
     if ($request->has('search') && $request->search != '') {
         $search = $request->search;
@@ -35,7 +35,7 @@ public function index(Request $request)
         });
     }
 
-    $courses = $query->orderBy('id', 'desc');
+    $courses = $query->orderby('sorting_order','asc');
 
     if ($request->wantsJson()) { // Angular/API call
         return response()->json($courses->paginate(10));
@@ -55,6 +55,7 @@ public function index(Request $request)
             'course_description' => 'nullable|string',
             'course_duration' => 'nullable|integer',
             'course_fee' => 'nullable|numeric',
+            'discounted_fee' => 'nullable|numeric',
             'course_level' => 'nullable|string|max:100',
             'age_limit' => 'nullable|string|max:100',
             'start_date' => 'nullable|date',
@@ -63,7 +64,16 @@ public function index(Request $request)
             'is_featured' => 'boolean',
             'thumbnail_image' => 'required|image|mimes:jpeg,png,jpg|max:2048',
             'benefits'         => 'nullable|string',
-            'short_description' => 'nullable|string'
+            'short_description' => 'nullable|string',
+            'classes_per_week' => 'nullable|integer|min:1',
+            'total_classes'    => 'nullable|integer',
+            'course_hours'     => 'nullable|string|max:50',
+            'meta_title'       => 'nullable|string|max:255',
+            'meta_description' => 'nullable|string',
+            'meta_keyword'     => 'nullable|string|max:255',
+            'meta_tags'        => 'nullable|string|max:255',
+            'focus_keyword'    => 'nullable|string|max:255',
+            'page_schema'      => 'nullable|string',
         ]);
 
         // Generate slug automatically
@@ -149,6 +159,7 @@ public function index(Request $request)
             'course_description' => 'nullable|string',
             'course_duration' => 'nullable|integer',
             'course_fee' => 'nullable|numeric',
+            'discounted_fee' => 'nullable|numeric',
             'course_level' => 'nullable|string|max:100',
             'age_limit' => 'nullable|string|max:100',
             'start_date' => 'nullable|date',
@@ -157,7 +168,16 @@ public function index(Request $request)
             'is_featured' => 'boolean',
             'thumbnail_image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
             'benefits'         => 'nullable|string',
-            'short_description' => 'nullable|string'
+            'short_description' => 'nullable|string',
+            'classes_per_week' => 'nullable|integer|min:1',
+            'total_classes'    => 'nullable|integer',
+            'course_hours'     => 'nullable|string|max:50',
+            'meta_title'       => 'nullable|string|max:255',
+            'meta_description' => 'nullable|string',
+            'meta_keyword'     => 'nullable|string|max:255',
+            'meta_tags'        => 'nullable|string|max:255',
+            'focus_keyword'    => 'nullable|string|max:255',
+            'page_schema'      => 'nullable|string'
         ]);
 
         // Update slug if course_name changes
@@ -203,32 +223,44 @@ public function index(Request $request)
     }
 
     public function guardianIndex(Request $request)
-    {
-        try {
-            $query = Course::with('instructor');
+{
+    try {
+        $query = Course::with('instructor');
 
-            // Apply search if provided
-            if ($request->filled('search')) {
-                $search = $request->search;
-                $query->where(function ($q) use ($search) {
-                    $q->where('course_name', 'like', "%{$search}%")
-                    ->orWhere('course_code', 'like', "%{$search}%");
-                });
-            }
-
-            // Get per_page from request (e.g., 50) or default to 10
-            $perPage = $request->query('per_page', 10);
-
-            // Return paginated results specifically for the API
-            return response()->json($query->orderBy('id', 'desc')->paginate($perPage));
-
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Error: ' . $e->getMessage()
-            ], 500);
+        // Apply search if provided
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('course_name', 'like', "%{$search}%")
+                  ->orWhere('course_code', 'like', "%{$search}%");
+            });
         }
+
+        // Get per_page from request or default to 10
+        $perPage = $request->query('per_page', 50); // Increased to 50
+
+        // Order by newest first or by sorting_order
+        $courses = $query->orderBy('sorting_order', 'asc')
+                         ->orderBy('id', 'desc')
+                         ->paginate($perPage);
+
+        // Log for debugging
+        Log::info('Guardian courses fetched', [
+            'total' => $courses->total(),
+            'per_page' => $courses->perPage(),
+            'current_page' => $courses->currentPage()
+        ]);
+
+        return response()->json($courses);
+
+    } catch (\Exception $e) {
+        Log::error('Error in guardianIndex: ' . $e->getMessage());
+        return response()->json([
+            'success' => false,
+            'message' => 'Error: ' . $e->getMessage()
+        ], 500);
     }
+}
 
     public function studentIndex(Request $request)
     {
@@ -312,45 +344,56 @@ public function index(Request $request)
 
      // Check if student has completed any assessment
     public function checkAssessmentCompletion($studentId, $courseId)
-    {
-        $student = Student::find($studentId);
-         $alreadyEnrolled = CoursesByStudent::where('student_id', $studentId)
-            ->where('course_id', $courseId)
-            ->exists();
+{
+    $student = Student::find($studentId);
 
-        if ($alreadyEnrolled) {
-            return response()->json([
-                'success' => false,
-                'message' => 'You are already enrolled in this course'
-            ], 409);
-        }
-        $query = AssessmentQuery::where('email', $student->email)
-            ->where('course_id', $courseId)
-            ->first();
+    // Check if already enrolled
+    $alreadyEnrolled = CoursesByStudent::where('student_id', $studentId)
+        ->where('course_id', $courseId)
+        ->exists();
 
-            if(!$query) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'No query found for this course'
-                ], 404);
-            }
+    if ($alreadyEnrolled) {
+        return response()->json([
+            'success' => false,
+            'message' => 'You are already enrolled in this course',
+            'already_enrolled' => true,  // Add this
+            'exempted' => false,
+            'completed' => false
+        ], 409);
+    }
 
-        $assessmentIds = Assessment::where('course_id', $courseId)->get();
-        $assigned_assessmentIds = AssignAssessment::whereIn('assessment_id', $assessmentIds->pluck('id'))
-            ->where('appointment_id', $query->id)
-            ->get();
+    // Check for assessment query
+    $query = AssessmentQuery::where('email', $student->email)
+        ->where('course_id', $courseId)
+        ->first();
 
-        // Simply check if student has any completed assessment attempt
-        $assessmentCompleted = AssessmentAttempt::where('student_id', $studentId)
-            ->where('status', 'completed')
-            ->where('assign_assessment_id', $assigned_assessmentIds->pluck('id'))
-            ->exists();
-
+    if (!$query) {
         return response()->json([
             'success' => true,
-            'completed' => $assessmentCompleted,
+            'completed' => false,
+            'already_enrolled' => false,
+            'exempted' => false
         ]);
     }
+
+    // Check assessment completion
+    $assessmentIds = Assessment::where('course_id', $courseId)->pluck('id');
+    $assigned_assessmentIds = AssignAssessment::whereIn('assessment_id', $assessmentIds)
+        ->where('appointment_id', $query->id)
+        ->pluck('id');
+
+    $assessmentCompleted = AssessmentAttempt::where('student_id', $studentId)
+        ->where('status', 'completed')
+        ->whereIn('assign_assessment_id', $assigned_assessmentIds)
+        ->exists();
+
+    return response()->json([
+        'success' => true,
+        'completed' => $assessmentCompleted,
+        'already_enrolled' => false,
+        'exempted' => $assessmentCompleted  // If assessment is completed, student is exempted
+    ]);
+}
 
     // Enroll student in course
     public function enrollStudent(Request $request)

@@ -1,16 +1,16 @@
-<footer class="footer-area light">
+<footer class="footer-area">
       
       <div class="footer-widget">
         <div class="container">
-          <div class="footer-widget-wrap pt-100 pb-50">
+          <div class="footer-widget-wrap pt-40 pb-40">
             <div class="row g-4">
               <div class="col-lg-5">
                 <div class="footer-widget-box about-us">
                   <a href="{{route('user.home')}}" class="footer-logo">
-                    <img src="{{asset('assets/images/logo/dotbitz-logo.png')}}" alt="" />
+                    <img src="@if($settings){{asset('assets/settings/logo/')}}/{{$settings->footer_logo}}@endif" alt="" />
                   </a>
                   <p class="mb-3">
-                     DotBitz is an online learning institute dedicated to teaching programming and career-ready skills to students aged 9 and above. We believe that early exposure to technology, combined with the right guidance, can shape confident learners and future professionals.
+                    @if($settings){{$settings->about}}@endif
                   </p>
 
                   <div class="footer-newsletter">
@@ -42,6 +42,12 @@
                     <li>
                       <a href="{{route('user.contact')}}"><i class="far fa-angle-double-right"></i>Contact Us</a>
                     </li>
+                    <li>
+                      <a href="sitemap.xml" target="_blank"><i class="far fa-angle-double-right"></i>Sitemap XML</a>
+                    </li>
+                     <li>
+                      <a href="{{route('sitemap.html')}}" target="_blank"><i class="far fa-angle-double-right"></i>Sitemap Html</a>
+                    </li>
                   </ul>
                 </div>
               </div>
@@ -70,7 +76,7 @@
                       </div>
                       <div class="content">
                         <h6>Our Address</h6>
-                        <p>Dublin, OH 43016</p>
+                        <p>@if($settings){{$settings->address}}@endif</p>
                       </div>
                     </li>
                     <li>
@@ -79,7 +85,7 @@
                       </div>
                       <div class="content">
                         <h6>Call Us</h6>
-                        <a href="tel:+1 (380) 257-7761">+1 (380) 257-7761</a>
+                        <a href="tel:@if($settings){{$settings->phone}}@endif">@if($settings){{$settings->phone}}@endif</a>
                       </div>
                     </li>
                     <li>
@@ -88,11 +94,11 @@
                       </div>
                       <div class="content">
                         <h6>Mail Us</h6>
-                        <a href="mailto:info@dotbitz.com"><span class="" >info@dotbitz.com</span></a>
+                        <a href="mailto:@if($settings){{$settings->email}}@endif"><span class="" >@if($settings){{$settings->email}}@endif</span></a>
                       </div>
                     </li>
                     <li>
-                        <a href="https://www.trustpilot.com/review/dotbitz.com" target="_blank"><img src="{{asset('assets/images/trustpilot-copy.jpg')}}" /></a>
+                        <a href="https://www.trustpilot.com/review/dotbitz.com" target="_blank"><img src="{{asset('assets/images/trustpilot-copy.jpg')}}" style="width:200px"/></a>
                     </li>
                   </ul>
                 </div>
@@ -114,17 +120,17 @@
                 
               <ul class="footer-social">
                 <li>
-                  <a href="#"><i class="fab fa-facebook-f"></i></a>
+                  <a href="@if($settings){{$settings->facebook}}@endif"><i class="fab fa-facebook-f"></i></a>
                 </li>
                 <li>
-                  <a href="#"><i class="fab fa-x-twitter"></i></a>
+                  <a href="@if($settings){{$settings->instagram}}@endif"><i class="fab fa-instagram"></i></a>
                 </li>
                 <li>
-                  <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                  <a href="@if($settings){{$settings->pinterest}}@endif"><i class="fab fa-pinterest"></i></a>
                 </li>
-                <li>
-                  <a href="#"><i class="fab fa-youtube"></i></a>
-                </li>
+                <!--<li>-->
+                  <a href="@if($settings){{$settings->linkedin}}@endif"><i class="fab fa-linked-in"></i></a>
+                <!--</li>-->
               </ul>
             </div>
           </div>

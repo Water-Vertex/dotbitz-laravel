@@ -3,282 +3,215 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Welcome to DotBitz! Enrollment Confirmation</title>
+    <title>Enrollment Confirmation - DotBitz</title>
     <style>
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.5;
             color: #333;
-            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            background: #f5f5f5;
             margin: 0;
             padding: 20px;
         }
         .container {
-            max-width: 600px;
-            margin: 30px auto;
-            padding: 0;
+            max-width: 550px;
+            margin: 0 auto;
             background: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
+            border-radius: 8px;
+            padding: 30px;
+            border: 1px solid #e0e0e0;
         }
         .header {
-            background: linear-gradient(135deg, #073a89 0%, #0091b9 100%);
-            padding: 40px 20px;
             text-align: center;
-            color: white;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #073a89;
         }
         .header h1 {
+            color: #073a89;
             margin: 0;
-            font-size: 28px;
-            font-weight: 700;
+            font-size: 24px;
         }
         .header p {
-            margin: 10px 0 0;
-            opacity: 0.9;
-            font-size: 16px;
-        }
-        .logo {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 20px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-            font-weight: bold;
-            color: #ffd500;
+            color: #666;
+            margin: 5px 0 0;
+            font-size: 14px;
         }
         .content {
-            padding: 40px;
+            padding: 20px 0;
         }
-        .welcome-section {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        .welcome-icon {
-            font-size: 48px;
-            color: #0091b9;
-            margin-bottom: 20px;
-        }
-        .course-card {
-            background: #f8fafc;
-            border-radius: 10px;
-            padding: 25px;
-            margin: 25px 0;
-            border-left: 4px solid #073a89;
-        }
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin: 25px 0;
-        }
-        .info-item {
-            background: #f1f5f9;
-            padding: 15px;
-            border-radius: 8px;
-            text-align: center;
-        }
-        .info-label {
-            font-size: 12px;
-            color: #64748b;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 5px;
-        }
-        .info-value {
+        .greeting {
             font-size: 16px;
-            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .greeting strong {
             color: #073a89;
         }
-        .cta-button {
-            display: inline-block;
-            background: linear-gradient(135deg, #073a89 0%, #0091b9 100%);
-            color: white;
-            padding: 15px 30px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 16px;
-            margin: 20px 0;
-            text-align: center;
-        }
-        .next-steps {
-            background: #e6f7ff;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 25px 0;
-        }
-        .next-steps h3 {
-            color: #073a89;
-            margin-top: 0;
-        }
-        .step {
-            display: flex;
-            align-items: center;
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
             margin: 15px 0;
         }
-        .step-number {
-            background: #073a89;
-            color: white;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 15px;
-            flex-shrink: 0;
-        }
-        .highlight {
-            color: #073a89;
-            font-weight: 600;
-        }
-        .footer {
-            background: #f8fafc;
-            text-align: center;
+        .details-table td {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
             font-size: 14px;
-            color: #64748b;
-            padding: 30px 20px;
-            border-top: 1px solid #e2e8f0;
         }
-        .social-links {
-            margin: 20px 0;
+        .details-table td:first-child {
+            color: #666;
+            width: 40%;
         }
-        .social-links a {
-            display: inline-block;
-            margin: 0 10px;
+        .details-table td:last-child {
+            font-weight: 600;
             color: #073a89;
-            text-decoration: none;
-        }
-        .contact-info {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
         }
         .badge {
             display: inline-block;
             background: #10b981;
             color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
+            padding: 4px 12px;
+            border-radius: 4px;
             font-size: 12px;
             font-weight: 600;
+        }
+        .divider {
+            border-top: 1px solid #eee;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .footer a {
+            color: #073a89;
+            text-decoration: none;
+        }
+        .footer p {
+            margin: 5px 0;
+        }
+        .contact {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+        .contact strong {
+            color: #073a89;
+        }
+        .btn {
+            display: inline-block;
+            background: #073a89;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
             margin: 10px 0;
+        }
+        .btn:hover {
+            background: #052b63;
+        }
+        .text-center {
+            text-align: center;
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <!-- Header -->
         <div class="header">
-            <div class="logo">DB</div>
-            <h1>Welcome to DotBitz!</h1>
-            <p>Your programming journey begins now</p>
+            <h1>DotBitz</h1>
+            <p>Enrollment Confirmation</p>
         </div>
 
+        <!-- Content -->
         <div class="content">
-            <div class="welcome-section">
-                <div class="welcome-icon">🚀</div>
-                <h2>Congratulations, {{ $student->first_name }}!</h2>
-                <p>You have successfully enrolled in our platform. We're excited to have you join our community of learners.</p>
-                <span class="badge">Enrollment Complete</span>
+            <!-- Greeting -->
+            <div class="greeting">
+                Hello <strong>{{ $student->first_name }} {{ $student->last_name }}</strong>,
+            </div>
+            <p style="font-size: 14px; color: #555;">
+                Your enrollment has been confirmed. Welcome to DotBitz!
+            </p>
+
+            <!-- Enrollment Details -->
+            <table class="details-table">
+                <tr>
+                    <td>Student ID</td>
+                    <td>{{ $student->student_uid }}</td>
+                </tr>
+                <tr>
+                    <td>Full Name</td>
+                    <td>{{ $student->first_name }} {{ $student->last_name }}</td>
+                </tr>
+                <tr>
+                    <td>Email</td>
+                    <td>{{ $student->email }}</td>
+                </tr>
+                <tr>
+                    <td>Username</td>
+                    <td>{{ $student->user_name }}</td>
+                </tr>
+                <tr>
+                    <td>Enrollment Date</td>
+                    <td>{{ date('F d, Y') }}</td>
+                </tr>
+                <tr>
+                    <td>Status</td>
+                    <td><span class="badge">Active</span></td>
+                </tr>
+            </table>
+
+            {{-- ✅ One-time password block --}}
+                @if(!empty($otp))
+                <table width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0;">
+                <tr>
+                    <td style="background:#fff7ed; border:2px dashed #FF6500; border-radius:12px; padding:20px; text-align:center;">
+                    <p style="margin:0 0 6px; font-size:12px; color:#FF6500; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;">
+                        One-Time Password
+                    </p>
+                    <p style="margin:0; font-size:24px; font-weight:900; color:#073a89; letter-spacing:3px; font-family:'Courier New', monospace;">
+                        {{ $otp }}
+                    </p>
+                    </td>
+                </tr>
+                </table>
+
+                <p style="margin:0 0 16px; color:#666; font-size:13px; line-height:1.6;">
+                ⚠️ For security reasons, please change this password immediately after your first login.
+                </p>
+                @endif
+
+            <!-- Login Button -->
+            <div class="text-center">
+                <a href="{{ url('/student/login') }}" class="btn">Login to Dashboard</a>
             </div>
 
-            <div class="course-card">
-                <h3 style="color: #073a89; margin-top: 0;">Enrollment Details</h3>
-                <div class="info-grid">
-                    <div class="info-item">
-                        <div class="info-label">Student U_ID</div>
-                        <div class="info-value">#{{ $student->student_uid }}</div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-label">Enrollment Date</div>
-                        <div class="info-value">{{ date('F d, Y') }}</div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-label">Account Status</div>
-                        <div class="info-value" style="color: #10b981;">Active</div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-label">Username</div>
-                        <div class="info-value">{{ $student->user_name }}</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="next-steps">
-                <h3>📋 Next Steps to Get Started</h3>
-
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <div>
-                        <strong>Complete Your Profile</strong>
-                        <p>Add a profile picture and complete your bio to get personalized course recommendations.</p>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <div>
-                        <strong>Explore Your Dashboard</strong>
-                        <p>Check out your learning dashboard with progress tracking and course recommendations.</p>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <div>
-                        <strong>Start Your First Course</strong>
-                        <p>Begin with our "Introduction to Programming" course or explore our full catalog.</p>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <div>
-                        <strong>Join the Community</strong>
-                        <p>Connect with fellow learners in our Discord community and discussion forums.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div style="text-align: center; margin: 30px 0;">
-                <a href="" class="cta-button">Access Your Learning Dashboard</a>
-                <p style="font-size: 14px; color: #64748b; margin-top: 10px;">
-                    Use your registered email and password to log in
+            <!-- Contact Info -->
+            <div class="contact">
+                <strong>Need Help?</strong>
+                <p style="margin: 5px 0 0; color: #555;">
+                    Email: <a href="mailto:info@dotbitz.com" style="color: #073a89;">info@dotbitz.com</a><br>
+                    Phone: +1 (380) 257-7761
                 </p>
             </div>
-
-            <div class="contact-info">
-                <h4 style="color: #073a89; margin-top: 0;">Need Help?</h4>
-                <p>Our support team is here to help you get started:</p>
-                <p>📧 Email: support@dotbitz.com<br>
-                   📞 Phone: +1 (555) 123-4567<br>
-                   🕐 Support Hours: Mon-Fri, 9 AM - 6 PM EST</p>
-            </div>
         </div>
 
+        <!-- Footer -->
         <div class="footer">
-            <div class="social-links">
-                <a href="#">Website</a> •
-                <a href="#">Blog</a> •
-                <a href="#">Twitter</a> •
-                <a href="#">LinkedIn</a> •
-                <a href="#">YouTube</a>
-            </div>
-            <p><strong>DotBitz - Learn to Code, Build Your Future</strong></p>
-            <p>This is an automated enrollment confirmation. Please do not reply to this email.</p>
-            <p>&copy; {{ date('Y') }} DotBitz. All rights reserved.<br>
-               123 Tech Street, Silicon Valley, CA 94000</p>
-            <p style="font-size: 12px; margin-top: 15px;">
-                You're receiving this email because you registered on DotBitz.<br>
-                <a href="#" style="color: #073a89;">Unsubscribe</a> |
-                <a href="#" style="color: #073a89;">Privacy Policy</a> |
-                <a href="#" style="color: #073a89;">Terms of Service</a>
+            <p><strong>DotBitz</strong></p>
+            <p>Dublin, OH 43016</p>
+            <p>
+                <a href="https://portal.dotbitz.con/student/login">Website</a> &bull;
+                <a href="mailto:info@dotbitz.com">Contact</a>
+            </p>
+            <p>&copy; {{ date('Y') }} DotBitz. All rights reserved.</p>
+            <p style="font-size: 11px; color: #bbb; margin-top: 10px;">
+                This is an automated confirmation. Please do not reply to this email.
             </p>
         </div>
     </div>

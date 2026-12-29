@@ -9,6 +9,7 @@ class CoursesByStudent extends Model
     //
      protected $fillable = [
         'course_id',
+        'order_id',
         'student_id',
         'batch_id',
         'enrolled_at',

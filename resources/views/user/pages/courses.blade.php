@@ -1,8 +1,89 @@
 @extends('user.layouts.app')
 @section('styles')
-
+@section('meta_section')
+@php
+$metas = \App\Models\SeoSetting::find(1);
+@endphp
+<title>@if($metas){{$metas->course_title}}@endif</title>
+ <meta name="title" content="@if($metas){{$metas->course_meta_title}}@endif"/>
+  <meta name="description" content="@if($metas){{$metas->course_meta_description}}@endif"/>
+ <meta name="keywords" content="@if($metas){{$metas->course_meta_keywords}}@endif"/>
+ <meta name="tags" content="@if($metas){{$metas->course_meta_tags}}@endif"/>
+ @if($metas){!!$metas->course_page_schema!!}@endif
 @endsection
+@endsection
+@section('styles')
+<style>
+.course-item {
+    display: flex;
+    flex-direction: column;
+}
 
+.course-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 15px;
+}
+
+.course-info {
+    flex: 1;
+    border: none !important;
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.course-info p {
+    border: none !important;
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.course-stats {
+    border: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.course-stats div {
+    border: none !important;
+    border-bottom: none !important;
+    border-top: none !important;
+}
+
+.course-bottom {
+    margin-top: 10px !important;
+    display: flex !important;
+    gap: 8px !important;
+    padding-top: 0 !important;
+    border: none !important;
+    border-top: none !important;
+    box-shadow: none !important;
+    flex-wrap: nowrap !important;
+    background: transparent !important;
+    align-items: center !important;
+}
+
+.course-bottom .theme-btn {
+    padding: 8px 16px !important;
+    font-size: 13px !important;
+    height: auto !important;
+    min-height: unset !important;
+    max-height: unset !important;
+    line-height: 1.4 !important;
+    border-radius: 6px !important;
+    width: auto !important;
+    min-width: unset !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+}
+</style>
+@endsection
 @section('content')
 <div class="site-breadcrumb" style="background: url({{asset('assets/images/course-banner.png')}})">
     <div class="container">
@@ -50,20 +131,80 @@
                   </div>
                 </div> --}}
                 <h4 class="course-title" style="height:45px"><a href="{{ route('user.course.details', $course->slug) }}">{{$course->course_name}}</a></h4>
-                <div class="course-info">
-                  <p style="
-  overflow: hidden;
-  text-overflow: ellipsis;display: -webkit-box;
-   -webkit-line-clamp: 5;
-   -webkit-box-orient: vertical;">{{$course->short_description}}</p>
-                </div>
-                <div class="course-bottom">
-                  <a href="{{route('user.book-assessment',$course->id)}}" class="theme-btn" style="background: #FECE09 !important;color:#063989;padding: 5px 10px;font-size: 14px;">Book Free Assessment</a>
-                  <div class="course-price">
+                 <div class="course-info">
+    <p style="overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; font-size: 14px; color: #666; margin-bottom: 0;">
+        {{$course->short_description}}
+    </p>
+     @php
+    // Use the pre-calculated total_weeks from the controller
+    $totalWeeks = $course->total_weeks ?? 0;
+    
+    $durationText = '';
+    if ($totalWeeks > 0) {
+        $durationText = $totalWeeks . ' Week' . ($totalWeeks != 1 ? 's' : '');
+    } else {
+        // Fallback to months calculation only if no weeks data
+        $start = \Carbon\Carbon::parse($course->start_date);
+        $end = \Carbon\Carbon::parse($course->end_date);
+        $months = $start->diffInMonths($end);
+        $durationText = $months . ' Month' . ($months != 1 ? 's' : '');
+    }
+    
+    // Calculate months for pricing (keep this as is)
+    $start = \Carbon\Carbon::parse($course->start_date);
+    $end = \Carbon\Carbon::parse($course->end_date);
+    $months = $start->diffInMonths($end);
+    $percentage = 0;
+    if ($course->course_fee > 0) {
+        $percentage = round((($course->course_fee - $course->discounted_fee) / $course->course_fee) * 100);
+    }
+    $monthlyFee = $months > 0 ? $course->discounted_fee / $months : $course->discounted_fee;
+@endphp
 
-                    <span style="font-size: 14px;">Age: {{$course->age_limit}}</span>
+<div class="course-stats" style="margin: 10px 0 12px 0; background: #eaf1f7; padding: 8px 10px; border-radius: 10px;">
+    {{-- Line 1: Classes & Hours --}}
+    <div style="display: flex; gap: 16px; margin-bottom: 6px;">
+        <span style="display: flex; align-items: center; gap: 5px; font-size: 13px; color: #444;">
+            <i class="fad fa-book-open-reader" style="color:#063989;"></i>
+            {{ $course->total_classes ? $course->total_classes . ' Classes' : '—' }}
+        </span>
+        <span style="display: flex; align-items: center; gap: 5px; font-size: 13px; color: #444;">
+            <i class="fad fa-clock-rotate-left" style="color:#063989;"></i>
+            {{ $course->course_hours ? $course->course_hours . ' Hours' : '—' }} 
+        </span>
+    </div>
+   {{-- Line 2: Duration & Price --}}
+<div style="display: flex; gap: 16px; align-items: center;">
+    <span style="display: flex; align-items: center; gap: 5px; font-size: 13px; color: #444;">
+        <i class="fad fa-calendar" style="color:#063989; font-size: 13px;"></i>
+       {{ $durationText }}
+    </span>
+    <!--<span style="font-size: 13px; color: #063989; font-weight: 700;">-->
+    <!--  <i class="fad fa-tag" style="color:#063989; font-size: 13px;"></i>  ${{ number_format($course->course_fee, 0) }}-->
+    <!--</span>-->
+    <div class="course-price">
+        <i class="fad fa-tag" style="color:#063989; font-size: 13px;"></i> 
+                   <b> <del style="font-size:12px">${{ number_format($course->course_fee, 0) }}</del>
+                    <span>${{ number_format($course->discounted_fee, 0) }}</span></b>
                   </div>
-                </div>
+</div>
+</div>
+</div>
+
+<div class="course-bottom">
+    <a href="https://portal.dotbitz.com/student/registration"
+       target="_blank"
+       class="theme-btn enrollbtn">
+        Enroll Now
+    </a>
+    @if(!Str::contains($course->course_name, 'DotStart'))
+    <a href="{{route('user.book-assessment',$course->id)}}"
+       class="theme-btn"
+       style="background: #FECE09 !important; color:#063989;">
+        Book Assessment
+    </a>
+    @endif
+</div>
               </div>
             </div>
            </div>
